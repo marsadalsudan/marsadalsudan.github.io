@@ -1,0 +1,74 @@
+# مرصد السودان السياسي — ترويسات أمان وكاش (R09/R11/R33)
+# صيغة متوافقة مع Netlify وCloudflare Pages.
+# الترتيب مقصود: قاعدة /* أولاً (أمان + كاش HTML قصير)، ثم قواعد الأصول
+# الأكثر تحديداً بعدها لتتجاوز Cache-Control وحده. إن أخذت منصة القيمة
+# الأولى بدل الأخيرة بقي السلوك الحالي (إعادة تحقق) دون كسر.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), magnetometer=(), gyroscope=(), accelerometer=(), midi=(), display-capture=(), interest-cohort=(), fullscreen=(self), picture-in-picture=(self)
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'
+  Cache-Control: public, max-age=0, must-revalidate
+
+# أصول مبصّمة من Astro (تشمل CSS/JS والخطوط العربية woff2): كاش طويل ثابت
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# صور وفيديو المواد والأيقونات: أسماء ثابتة لا تتغير محتواها، كاش شهر مع إعادة تحقق خلفية
+/img/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
+/videos/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
+/icons/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
+# فيديو الهيرو الخفيف والأصلي المحفوظ والبوستر والشعار والغلاف
+/logo-intro-web.mp4
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
+/logo-intro.mp4
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
+/logo-intro-poster.jpg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/logo.webp
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/cover.webp
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+# R33: نوع manifest الصحيح (كان يُقدَّم application/octet-stream)
+/manifest.webmanifest
+  Content-Type: application/manifest+json; charset=utf-8
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# عامل الخدمة: إعادة تحقق دائماً حتى تصل التحديثات فوراً
+/sw.js
+  Cache-Control: no-cache
+  Service-Worker-Allowed: /
+
+/pwa.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/push-config.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+# خلاصات: كاش قصير وإعادة تحقق
+/feed.json
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/rss.xml
+  Content-Type: application/rss+xml; charset=utf-8
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/sitemap.xml
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/robots.txt
+  Cache-Control: public, max-age=86400
